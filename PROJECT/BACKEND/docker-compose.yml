@@ -1,0 +1,22 @@
+services:
+
+  # Backend API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: traffic_monitoring_backend
+    restart: always
+    env_file:
+      - .env.docker
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    networks:
+      - traffic_network
+
+networks:
+  traffic_network:
+    driver: bridge

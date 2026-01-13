@@ -1,0 +1,24 @@
+danang-traffic-backend/
+│
+├── app/
+│   ├── main.py                # Entry program
+│   ├── database.py            # SQLAlchemy + Supabase Postgres, tạo chuỗi kết nối 
+│   ├── models.py              # ORM models
+│   ├── schemas.py             # Pydantic schemas, chuẩn hóa API trả về
+│   ├── crud.py                # Query DB
+│   │
+│   ├── services/
+│   │   ├── traffic_service.py     # Live + line chart logic
+│   │   ├── histogram_service.py   # Histogram logic
+│   │   ├── live_monitoring_service.py   # Histogram logic
+│   │   ├── yolo_detection_service.py   # Histogram logic
+│   │   └── status_service.py      # Tình trạng giao thông (Thông thoáng, kẹt xe, ...)
+│   │
+│   ├── api/
+│   │   └── traffic_routes.py      # Fast APIs, Expose Fast API cho frontend
+│   │
+│   └── utils/
+│       └── time_utils.py          # Xử lý, chuẩn hóa timestamp, ...
+│
+├── .env
+└── docker-compose.yml

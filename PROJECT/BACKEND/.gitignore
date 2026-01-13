@@ -1,0 +1,45 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+
+# Local IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Log files
+logs/
+*.log
+__pycache__/
+__pycache__/*.pyc
+.pyc
+
+# Dependency directories
+.pnp/
+.pnp.js
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+
+# Optional npm cache
+.npm/
+
+# Yarn integrity file
+.yarn-integrity
+
+# Misc
+.vite/
+*.local
+
+# Optional: lock files (uncomment if you want to ignore)
+# package-lock.json
+# yarn.lock

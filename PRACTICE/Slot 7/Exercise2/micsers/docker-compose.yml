@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Database Service: PostgreSQL
+  db:
+    image: postgres:17
+    container_name: postgres_db
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=abc123
+      - POSTGRES_DB=example_db
+    volumes:
+      # Named volume for data persistence
+      - postgres_data:/var/lib/postgresql/data/
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API Service: FastAPI
+  app:
+    build: .
+    container_name: api
+    volumes:
+      # Bind mount for hot-reloading during development
+      - .:/app
+    working_dir: /app
+    ports:
+      # HostPort:ContainerPort
+      - "8002:8000"
+    environment:
+      # Note: 'db' in the URL refers to the service name above
+      DATABASE_URL: "postgresql://root:abc123@db/example_db"
+    networks:
+      - app-network
+    depends_on:
+      db:
+        condition: service_healthy
+
+networks:
+  app-network:
+    driver: bridge
+
+
+volumes:
+  postgres_data:
